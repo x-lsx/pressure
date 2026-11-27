@@ -154,15 +154,12 @@ byId("forecast-form").addEventListener("submit", async event => {
     date: byId("date").value,
     model: model.value,
   });
-  const file = byId("history").files[0];
-  if (file) query.set("filename", file.name);
-  const options = { method: "POST", body: file };
   try {
-    const response = await fetch("/api/forecast?" + query, options);
+    const response = await fetch("/api/forecast?" + query, { method: "POST" });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error);
     showResult(result, model.textContent);
-    activeRequest = { query, options, filename: "pressure-" + result.station.slice(3) + "-" + result.date + ".csv" };
+    activeRequest = { query, filename: "pressure-" + result.station.slice(3) + "-" + result.date + ".csv" };
     status();
   } catch (error) {
     byId("results").hidden = true;
@@ -176,9 +173,9 @@ byId("forecast-form").addEventListener("submit", async event => {
 
 byId("download").addEventListener("click", async () => {
   if (!activeRequest) return;
-  const { query, options, filename } = activeRequest;
+  const { query, filename } = activeRequest;
   try {
-    const response = await fetch("/api/export?" + query, options);
+    const response = await fetch("/api/export?" + query, { method: "POST" });
     if (!response.ok) throw new Error((await response.json()).error);
     const url = URL.createObjectURL(await response.blob());
     const link = document.createElement("a");

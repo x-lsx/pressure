@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Прогноз давления КС</title>
-  <link rel="stylesheet" href="/app.css?v=2">
-  <script src="/app.js?v=2" defer></script>
+  <link rel="stylesheet" href="/app.css?v=3">
+  <script src="/app.js?v=3" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -18,9 +18,6 @@
       <label>Станция<select id="station" name="station" required></select></label>
       <label>Дата<input type="date" name="date" id="date" required></label>
       <label class="model-control">Модель<select id="model" name="model" required></select></label>
-      <label class="upload">История <span>по желанию</span>
-        <input type="file" id="history" accept=".csv,.xlsx">
-      </label>
       <button class="primary" id="submit" type="submit">Построить прогноз</button>
     </form>
     <p id="status" class="status" role="status" aria-live="polite"></p>

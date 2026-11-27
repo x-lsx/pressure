@@ -58,18 +58,16 @@ class RequestHandler(BaseHTTPRequestHandler):
             return
         query = {key: values[0] for key, values in parse_qs(url.query).items()}
         try:
-            if self.headers.get("Transfer-Encoding"):
-                raise DataError("Загрузите файл с известным размером.")
-            length = int(self.headers.get("Content-Length", "0"))
-            if not 0 <= length <= CONFIG["web"]["max_upload_bytes"]:
-                raise DataError("Допустимый размер файла — до 10 МБ.")
+            if (
+                "filename" in query
+                or self.headers.get("Transfer-Encoding")
+                or int(self.headers.get("Content-Length", "0")) != 0
+            ):
+                raise DataError("Загрузка истории в веб-приложении отключена.")
             day = parse_day(query.get("date", ""))
             station = query.get("station", "")
             algorithm = query.get("model", CATBOOST)
-            filename = query.get("filename")
-            body = self.rfile.read(length) if filename or length else None
-            history = self.service.history_for(station, body, filename)
-            result = self.service.forecast(station, day, history=history, algorithm=algorithm)
+            result = self.service.forecast(station, day, algorithm=algorithm)
         except DataError as exc:
             self.respond_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
             return

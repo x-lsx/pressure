@@ -39,4 +39,3 @@ coverage_tolerance_pp = 5.0
 
 [web]
 port = 8050
-max_upload_bytes = 10485760
