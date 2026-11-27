@@ -1,0 +1,42 @@
+[data]
+directory = "Проект создание системы планирования электропотребления на основе прогнозирования входного и выходного давления"
+stations = ["КС-15", "КС-16", "КС-17", "КС-19"]
+history_points = 24
+max_missing_history = 4
+max_fill_points = 2
+
+[splits]
+train_start = 2021-01-01
+validation_start = 2023-10-01
+calibration_start = 2023-11-01
+test_start = 2023-12-01
+test_end = 2024-01-01
+
+[model]
+iterations = 220
+depth = 5
+learning_rate = 0.05
+seed = 42
+thread_count = 4
+interval_level = 0.90
+directory = "artifacts"
+
+[random_forest]
+n_estimators = 200
+min_samples_leaf = 5
+max_features = 0.6
+
+[interval_calibration]
+initial_days = 21
+fold_days = 10
+rolling_days = [14, 21, 30]
+scales = [1.0, 1.1, 1.2]
+
+[quality]
+max_station_mape = 5.0
+max_mean_mape = 3.0
+coverage_tolerance_pp = 5.0
+
+[web]
+port = 8050
+max_upload_bytes = 10485760

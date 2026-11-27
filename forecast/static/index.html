@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прогноз давления КС</title>
+  <link rel="stylesheet" href="/app.css?v=2">
+  <script src="/app.js?v=2" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <h1>Прогноз давления КС</h1>
+      <p>Входное и выходное давление на выбранные сутки</p>
+    </header>
+
+    <form class="controls panel" id="forecast-form">
+      <label>Станция<select id="station" name="station" required></select></label>
+      <label>Дата<input type="date" name="date" id="date" required></label>
+      <label class="model-control">Модель<select id="model" name="model" required></select></label>
+      <label class="upload">История <span>по желанию</span>
+        <input type="file" id="history" accept=".csv,.xlsx">
+      </label>
+      <button class="primary" id="submit" type="submit">Построить прогноз</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="results" hidden aria-label="Результат прогноза">
+      <section class="panel plot-panel" aria-labelledby="result-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="result-title"></h2>
+            <p id="result-info" class="muted"></p>
+          </div>
+          <button id="download" class="secondary" type="button">Скачать CSV</button>
+        </div>
+        <div class="legend">
+          <span><i class="swatch prediction"></i>Прогноз</span>
+          <span><i class="swatch band"></i>90% интервал</span>
+          <span><i class="swatch observation"></i>Факт</span>
+        </div>
+        <div class="charts">
+          <section class="chart-card chart-inlet" aria-labelledby="inlet-title">
+            <h3 id="inlet-title">Входное давление <code>P_in</code></h3>
+            <canvas id="chart-inlet" role="img" aria-label="Почасовой прогноз, интервал и факт входного давления"></canvas>
+          </section>
+          <section class="chart-card chart-outlet" aria-labelledby="outlet-title">
+            <h3 id="outlet-title">Выходное давление <code>P_out</code></h3>
+            <canvas id="chart-outlet" role="img" aria-label="Почасовой прогноз, интервал и факт выходного давления"></canvas>
+          </section>
+        </div>
+        <div id="metrics" class="metrics"></div>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <h2 id="table-title">Почасовые значения</h2>
+        <p>Отклонение = прогноз − факт. Прочерк означает, что замера нет. Звёздочкой отмечены часы, рассчитанные интерполяцией.</p>
+        <div class="table-scroll" tabindex="0">
+          <table>
+            <colgroup span="1"></colgroup>
+            <colgroup span="3" class="inlet-columns"></colgroup>
+            <colgroup span="3" class="outlet-columns"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Час</th>
+                <th scope="colgroup" colspan="3" class="inlet-group">Входное давление</th>
+                <th scope="colgroup" colspan="3" class="outlet-group">Выходное давление</th>
+              </tr>
+              <tr>
+                <th scope="col">Прогноз</th><th scope="col">Факт</th><th scope="col">Отклонение</th>
+                <th scope="col">Прогноз</th><th scope="col">Факт</th><th scope="col">Отклонение</th>
+              </tr>
+            </thead>
+            <tbody id="forecast-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
